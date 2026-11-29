@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">PSSGMM</string>
+    <string name="app_full_name">Persatuan Seni Silat Gayong Ma\'arifat Malaysia</string>
+    <string name="emblem_content_description">Lambang rasmi Persatuan Seni Silat Gayong Ma\'arifat Malaysia</string>
+    <string name="nav_utama">Utama</string>
+    <string name="nav_komuniti">Komuniti</string>
+    <string name="nav_pustaka">Pustaka</string>
+    <string name="nav_aktiviti">Aktiviti</string>
+    <string name="nav_profil">Profil</string>
+    <string name="offline_banner_text">Mod Luar Talian — Memaparkan data simpanan tempatan yang disahkan</string>
+    <string name="error_generic_retry">Operasi tidak dapat diselesaikan buat masa ini. Sila cuba lagi.</string>
+    <string name="error_network_unavailable">Sambungan rangkaian tidak tersedia. Perubahan akan diselaraskan apabila dalam talian.</string>
+    <string name="error_session_expired">Sesi anda telah tamat tempoh. Sila log masuk semula untuk meneruskan.</string>
+    <string name="auth_biometric_title">Pengesahan Biometrik PSSGMM</string>
+    <string name="auth_biometric_subtitle">Sahkan identiti untuk membuka akses sesi ahli anda</string>
+</resources>

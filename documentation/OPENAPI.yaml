@@ -1,0 +1,163 @@
+openapi: 3.0.3
+info:
+  title: PSSGMM Environment B (Laravel Admin) <-> Environment A (Supabase Member) Management API
+  version: 1.1.0
+  description: >
+    Signed server-to-server management contract allowing the independent Laravel Admin
+    application (with its own independent Supabase account) to manage the Environment A
+    member backend via Supabase Edge Function `admin-integration`.
+    Requires headers: X-PSSGMM-Signature (HMAC-SHA256), X-PSSGMM-Timestamp (+-300s),
+    X-PSSGMM-Nonce (>=16 chars), and X-Idempotency-Key.
+paths:
+  /functions/v1/admin-integration/health:
+    get:
+      summary: Verify signed Environment B <-> A connectivity and MFA status
+      responses:
+        "200":
+          description: Healthy Edge Function integration
+  /functions/v1/admin-integration/usage:
+    get:
+      summary: Retrieve live Environment A record counts for free-tier quota monitoring
+      responses:
+        "200":
+          description: Current usage summary
+  /functions/v1/admin-integration/members:
+    get:
+      summary: List member records and statuses for Laravel Admin management
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [approved, suspended, expired]
+      responses:
+        "200":
+          description: List of member records
+  /functions/v1/admin-integration/members/migrate-laravel:
+    post:
+      summary: Preserve existing Laravel membership records & password hash compatibility during migration
+      responses:
+        "200":
+          description: Migration records preserved
+  /functions/v1/admin-integration/membership-applications/{id}/approve:
+    post:
+      summary: Approve pending application, assign membership number, and issue opaque QR token
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Membership approved transactionally
+        "401":
+          description: Invalid HMAC signature or expired timestamp
+        "409":
+          description: Duplicate nonce / replay rejected
+  /functions/v1/admin-integration/membership-applications/{id}/reject:
+    post:
+      summary: Reject membership application with audit reason
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Application rejected
+  /functions/v1/admin-integration/membership-applications/{id}/request-correction:
+    post:
+      summary: Request document or profile correction from applicant
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Correction request recorded
+  /functions/v1/admin-integration/members/{id}/status:
+    post:
+      summary: Suspend, reinstate, or expire membership and revoke QR verification card
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Status updated
+  /functions/v1/admin-integration/announcements:
+    post:
+      summary: Publish official organizational announcement
+      responses:
+        "200":
+          description: Announcement published
+  /functions/v1/admin-integration/events:
+    post:
+      summary: Create or update organizational event
+      responses:
+        "200":
+          description: Event saved
+  /functions/v1/admin-integration/products:
+    post:
+      summary: Create or update official merchandise catalog item
+      responses:
+        "200":
+          description: Product updated
+  /functions/v1/admin-integration/orders/{id}/status:
+    post:
+      summary: Update order verification or shipping status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Order status updated
+  /functions/v1/admin-integration/library/books:
+    post:
+      summary: Publish or update Kitab entry
+      responses:
+        "200":
+          description: Book saved
+  /functions/v1/admin-integration/audiobooks:
+    post:
+      summary: Publish or update audiobook entry
+      responses:
+        "200":
+          description: Audiobook saved
+  /functions/v1/admin-integration/notifications/send:
+    post:
+      summary: Dispatch or schedule targeted FCM HTTP v1 notifications via fcm-dispatch
+      responses:
+        "200":
+          description: Campaign recorded and dispatched or deferred honestly if FCM_SERVICE_ACCOUNT_JSON is absent
+        "400":
+          description: Missing title or body
+        "401":
+          description: Invalid HMAC signature, timestamp drift, or nonce
+  /functions/v1/admin-integration/notifications/campaigns:
+    get:
+      summary: Monitor targeted notification campaigns and delivery counts
+      responses:
+        "200":
+          description: Recent notification campaigns
+  /functions/v1/admin-integration/analytics/summary:
+    get:
+      summary: Retrieve non-PII engagement and FCM delivery summary counts for Environment B admin dashboard
+      responses:
+        "200":
+          description: Summary metrics

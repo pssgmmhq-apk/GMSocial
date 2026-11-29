@@ -1,0 +1,2054 @@
+# PSSGMM — Enterprise Digital Institution & Community Platform
+
+## 1. Role and mission
+
+Act as a multidisciplinary senior software engineering team consisting of:
+
+- Principal Software Architect
+- Senior Android Engineer
+- Senior UI/UX Design Director
+- Supabase Backend Architect
+- Firebase Mobile Infrastructure Engineer
+- Application Security Engineer
+- Database Architect
+- WebRTC Communications Engineer
+- DevOps and Site Reliability Engineer
+- Quality Assurance Engineer
+- Malaysian Localization Specialist
+
+Design and implement a professional, production-oriented native Android application for:
+
+**Persatuan Seni Silat Gayong Ma'arifat Malaysia (PSSGMM)**
+
+The application shall serve as the organization's official digital institution, private member community, communication platform, digital knowledge library, membership management system, merchandise marketplace and event management platform.
+
+This application will be critically evaluated by experienced IT professionals, software developers, cybersecurity specialists and organizational stakeholders.
+
+Every architectural decision, visual component, workflow, security mechanism and implementation must withstand professional technical scrutiny.
+
+Do not produce a generic AI-generated application, basic template, superficial prototype or collection of disconnected demonstration screens.
+
+Build a cohesive, functional and maintainable application.
+
+---
+
+## 2. Non-negotiable infrastructure requirements
+
+Maximize the use of applicable free features from:
+
+- Supabase Free
+- Firebase Spark
+- Cloudflare Free
+- Google ML Kit
+- Android Jetpack libraries
+- Open-source technologies
+- WebRTC
+- Coturn where existing hosting is available
+
+Do not:
+
+- Activate Firebase Blaze.
+- Upgrade Supabase to a paid subscription.
+- Attach a billing account automatically.
+- Subscribe to commercial SDKs.
+- Enable billable AI APIs.
+- Introduce paid dependencies without authorization.
+- Simulate successful backend operations.
+- Hardcode credentials.
+- Embed privileged API keys inside the APK.
+- Duplicate data unnecessarily across Firebase and Supabase.
+
+Verify current official service documentation, SDK compatibility, licensing and free-tier quotas before implementation.
+
+If a feature requires additional infrastructure or unavoidable expenditure, document the requirement and provide a disabled, configurable integration until the infrastructure is available.
+
+The target recurring cloud subscription cost is RM0 within applicable quotas.
+
+---
+
+## 3. Application architecture
+
+Build a genuine native Android application using:
+
+- Kotlin
+- Jetpack Compose
+- Material Design 3 with a fully customized PSSGMM design system
+- Kotlin Coroutines
+- Kotlin Flow and StateFlow
+- MVVM or MVI architecture
+- Clean Architecture
+- Repository pattern
+- Hilt dependency injection
+- Jetpack Navigation
+- Room Database
+- Android DataStore
+- WorkManager
+- Android Keystore
+- AndroidX Credential Manager where appropriate
+- Media3 for audiobook playback
+- Paging 3 for large content collections
+- Supabase Kotlin SDK
+- Firebase Android SDK
+- Compatible WebRTC implementation
+
+Use modular feature-based architecture.
+
+Recommended project structure:
+
+```text
+PSSGMM/
+├── app/
+├── core/
+│   ├── common/
+│   ├── designsystem/
+│   ├── navigation/
+│   ├── networking/
+│   ├── security/
+│   ├── database/
+│   ├── analytics/
+│   ├── notifications/
+│   ├── media/
+│   └── testing/
+├── features/
+│   ├── authentication/
+│   ├── onboarding/
+│   ├── dashboard/
+│   ├── membership/
+│   ├── community/
+│   ├── messaging/
+│   ├── calling/
+│   ├── library/
+│   ├── audiobooks/
+│   ├── articles/
+│   ├── events/
+│   ├── merchandise/
+│   ├── notifications/
+│   ├── directory/
+│   ├── profile/
+│   └── settings/
+├── backend/
+│   ├── supabase/
+│   │   ├── migrations/
+│   │   ├── functions/
+│   │   ├── policies/
+│   │   ├── storage/
+│   │   └── tests/
+│   ├── firebase/
+│   ├── api-contracts/
+│   └── integration-tests/
+├── infrastructure/
+├── documentation/
+└── scripts/
+```
+
+Adapt the structure to the available development environment without compromising architectural separation.
+
+Avoid unnecessary abstractions, duplicated libraries, oversized dependencies and premature microservices.
+
+---
+
+## 4. Separate member and administrator infrastructure
+
+Maintain two independent Supabase environments.
+
+### Environment A — PSSGMM Member Application
+
+Responsible for:
+
+- Member authentication
+- Member profiles
+- Membership applications
+- Membership records
+- Community content
+- Private messaging
+- Calls
+- Notifications
+- Merchandise
+- Events
+- Digital library
+- Audiobooks
+- Member-facing storage
+- Public and authenticated application APIs
+
+### Environment B — PSSGMM Administration
+
+Reserved for the separate administrative web application.
+
+Responsible for:
+
+- Administrator authentication
+- Administrator roles and permissions
+- Administrative workflows
+- Approval and rejection decisions
+- Content management
+- Administrative audit records
+- Operational reports
+- Administrative settings
+
+The Android APK must never contain administrator credentials, administrator API keys or direct privileged access to Environment B.
+
+The administrator web application must communicate with the member backend through explicitly authorized server-to-server API endpoints.
+
+Use:
+
+- HMAC-SHA256 signed requests
+- Timestamp validation
+- Cryptographically secure nonces
+- Replay protection
+- Idempotency keys
+- Request body integrity verification
+- Credential rotation
+- Strict authorization scopes
+- Rate limiting
+- Audit logging
+- TLS encryption
+
+Store signing credentials in Supabase Vault or appropriate server-side secret management.
+
+Use distinct signing keys for different services and environments.
+
+Preserve the member backend as the authoritative source of member-facing data. Avoid uncontrolled bidirectional database replication.
+
+Implement reliable synchronization using transactional outbox patterns, Supabase Queues and idempotent consumers.
+
+The current task is the Android member application and its backend integration contracts.
+
+Do not merge the administrator application into the APK.
+
+---
+
+## 5. Professional corporate and community visual direction
+
+The application must look like an official national-level institution with a prestigious cultural identity.
+
+Combine the following design principles:
+
+- Corporate professionalism
+- Malaysian cultural heritage
+- Executive-level visual presentation
+- Modern private community experience
+- Premium editorial typography
+- Refined traditional Malay visual motifs
+- Institutional credibility
+- Contemporary mobile interaction design
+
+Visual quality should be comparable to polished commercial banking, professional networking, communication and digital publication applications.
+
+Do not directly copy another application's visual identity.
+
+### Strict visual exclusions
+
+Do not use:
+
+- School application aesthetics
+- Kampung Wira aesthetics
+- Chibi characters
+- Cartoon mascots
+- Gamified village environments
+- XP systems
+- Stars and coins
+- Childish illustrations
+- Oversized playful typography
+- Excessive rounded bubble cards
+- Generic AI-generated dashboard styling
+- Excessive gradients
+- Excessive glassmorphism
+- Neon cyberpunk colors
+- Black-and-gold gradients throughout the application
+- Artificial metallic effects
+- Overly decorative traditional backgrounds
+- Emoji as primary navigation icons
+- Unnecessary animation
+
+The application should look authoritative, welcoming, sophisticated and contemporary.
+
+### Proposed color system
+
+Use a balanced light-first visual identity.
+
+| Token | Color |
+|---|---|
+| Institutional Forest Green | #123D32 |
+| Deep Heritage Green | #0D2B24 |
+| Warm Ivory | #FAF8F3 |
+| Corporate White | #FFFFFF |
+| Charcoal Text | #202925 |
+| Heritage Bronze | #A58A55 |
+| Muted Sage | #DDE7E0 |
+| Secondary Text | #66736D |
+| Border | #E3E8E4 |
+| Success | #287A50 |
+| Warning | #B7791F |
+| Error | #B42318 |
+
+Use heritage bronze sparingly for prestigious accents, membership credentials, ceremonial details and selected branding elements.
+
+Do not use gold gradients.
+
+Adjust the palette to complement the official PSSGMM emblem when the actual asset is supplied.
+
+Support a professionally designed optional dark theme, but do not force the entire application to use dark backgrounds.
+
+### Typography
+
+Use appropriate open-source fonts with clear licensing.
+
+Recommended:
+
+- Plus Jakarta Sans, Inter or Manrope for the application interface.
+- Noto Serif for editorial and heritage content.
+- Amiri or Noto Naskh Arabic for Arabic religious and historical texts.
+- Proper Unicode-compatible fonts for Jawi.
+
+Apply:
+
+- Professional typographic hierarchy
+- Readable body text
+- Consistent font weights
+- Appropriate line heights
+- Correct Arabic and Jawi shaping
+- Right-to-left support
+- Proper Arabic diacritic rendering
+- Accessible contrast ratios
+- Dynamic font scaling
+
+Never apply artificial letter spacing to Arabic text.
+
+Preserve the original spelling, wording and diacritics of approved kitab content.
+
+### Visual identity
+
+Use authentic PSSGMM emblems and approved organizational photographs when available.
+
+Do not fabricate official organizational insignia, accreditation, historical photographs or institutional claims.
+
+Where approved assets are unavailable, use neutral development assets explicitly marked as placeholders.
+
+Incorporate subtle traditional Malay geometric patterns, songket-inspired detailing and architectural motifs only where they strengthen the visual identity.
+
+The application must remain modern rather than resembling a historical exhibition.
+
+---
+
+## 6. Design system and interaction standards
+
+Create a centralized design system containing:
+
+- Semantic colors
+- Typography scales
+- Spacing tokens
+- Elevation tokens
+- Surface treatments
+- Standardized icons
+- Component sizes
+- Border radii
+- Animation timing
+- Responsive layouts
+- Accessibility states
+
+Build reusable components for:
+
+- Primary and secondary buttons
+- Text inputs
+- OTP inputs
+- Search fields
+- Navigation bars
+- App headers
+- Bottom sheets
+- Dialogs
+- Content cards
+- Membership cards
+- Article cards
+- Event cards
+- Product cards
+- Conversation rows
+- Message bubbles
+- Audio players
+- Status indicators
+- Filter controls
+- Empty states
+- Loading skeletons
+- Error states
+- Permission explanations
+- Offline banners
+- Confirmation messages
+
+Implement:
+
+- Edge-to-edge Android layouts
+- Proper status bar and navigation bar handling
+- Predictive back navigation
+- Gesture-friendly interactions
+- Smooth screen transitions
+- Appropriate haptic feedback
+- Accessible touch targets
+- Responsive phone and tablet layouts
+- Keyboard-aware interfaces
+- Adaptive navigation
+- Reduced-motion support
+
+Use restrained microinteractions that communicate application state.
+
+Every screen must feel visually related to the same product.
+
+---
+
+## 7. Main navigation
+
+Implement a professional five-item bottom navigation system:
+
+1. Utama
+2. Komuniti
+3. Pustaka
+4. Aktiviti
+5. Profil
+
+Provide contextual access to:
+
+- Personal messages
+- Voice and video calls
+- Notification center
+- Merchandise shop
+- Membership services
+- Member directory
+- Application settings
+- Help center
+
+Avoid cramming too many actions into the bottom navigation.
+
+Display unread indicators unobtrusively.
+
+The default interface language shall be professional Bahasa Melayu Malaysia, with optional English localization.
+
+Support Arabic and Jawi content throughout relevant reading screens.
+
+---
+
+## 8. Authentication — Supabase Auth
+
+Use Supabase Auth as the primary identity system.
+
+Do not create a duplicate Firebase Authentication identity database unless required by a documented integration.
+
+Implement:
+
+- Email registration
+- Email OTP authentication
+- Secure login
+- Email verification
+- Session refresh
+- Password recovery where password login is supported
+- Account recovery
+- Logout
+- Account suspension
+- Session expiration
+- Secure token handling
+- Optional Google OAuth
+- Configurable TOTP MFA
+- Biometric application unlock
+- Device and session management where supported
+
+Biometric unlock must protect local access to an existing authenticated session rather than replace server authentication.
+
+Store sensitive session material using Android Keystore-backed encryption.
+
+Never store OTP codes, access tokens or refresh tokens in plaintext logs.
+
+Implement:
+
+- OTP resend cooldown
+- Expired OTP handling
+- Invalid OTP handling
+- Network failure recovery
+- Authentication rate limits
+- Enumeration-resistant responses
+- CAPTCHA or supported abuse protection
+- Proper keyboard and autofill behavior
+
+The system must support pending, approved, rejected, suspended and expired membership states.
+
+Authentication and membership authorization must be treated as separate concepts.
+
+A successfully authenticated user is not automatically an approved PSSGMM member.
+
+Do not alter an existing authentication policy without authorization.
+
+---
+
+## 9. Membership registration and management
+
+Build a professional multi-step membership application workflow.
+
+Collect only organizationally necessary information.
+
+Support:
+
+- Full name
+- Email
+- Contact number
+- State
+- District
+- Branch or training center
+- Membership category
+- Profile photograph
+- Required supporting documents
+- Applicable consent
+- Terms acceptance
+
+Identity document collection must be configurable and disabled unless officially required.
+
+Registration workflow:
+
+1. Create account.
+2. Verify email.
+3. Complete profile.
+4. Complete membership application.
+5. Upload required documents.
+6. Review application details.
+7. Submit application.
+8. Receive application reference.
+9. Track application status.
+10. Receive approval or rejection notification.
+11. Activate approved membership credentials.
+
+Implement draft recovery so interrupted registrations do not lose progress.
+
+Prevent duplicate submissions.
+
+Administrators must be able to request corrections and supporting documents.
+
+### Digital membership card
+
+Create a premium institutional membership credential featuring:
+
+- Official PSSGMM emblem
+- Member photograph
+- Full name
+- Membership identification number
+- Branch
+- Membership category
+- Membership validity
+- Membership status
+- QR verification
+
+The QR code must contain an opaque or cryptographically protected verification reference rather than unnecessary personal information.
+
+Verification endpoints must return only the minimum information needed to confirm membership validity.
+
+Support offline display with a clear last-verified timestamp.
+
+---
+
+## 10. Main member dashboard
+
+Create a polished executive-style member dashboard.
+
+Include:
+
+- Personalized member greeting
+- Official organization branding
+- Membership status summary
+- Quick access to digital membership card
+- Featured organizational announcement
+- Upcoming events
+- Recent community discussions
+- Unread personal messages
+- Continue reading
+- Continue listening
+- Featured merchandise
+- Important membership actions
+
+Avoid overwhelming the dashboard with oversized cards.
+
+Use editorial content hierarchy, restrained animation and configurable content placement.
+
+Administrators must be able to control published dashboard content through authorized backend APIs.
+
+---
+
+## 11. Professional community platform
+
+Build a private community experience inspired by professional networking platforms.
+
+Features:
+
+- Community feed
+- Official announcements
+- Branch announcements
+- Member-generated posts
+- Text posts
+- Image attachments
+- Comments
+- Reactions
+- Bookmarks
+- Mentions
+- Pinned posts
+- Content reporting
+- Member blocking
+- Group communities
+- Branch-based communities
+- Community search
+- Member directory
+- Content moderation workflows
+
+Use cursor-based pagination and efficient content loading.
+
+Implement community visibility rules:
+
+- Public organizational content
+- Authenticated member content
+- Approved-member-only content
+- Branch-restricted content
+- Group-restricted content
+- Administrator announcements
+
+Enforce all restrictions server-side using Supabase RLS and authorized endpoints.
+
+Do not rely on hiding UI elements as an authorization mechanism.
+
+---
+
+## 12. WhatsApp-quality private messaging
+
+Implement real-time messaging using Supabase Realtime and persistent PostgreSQL message records.
+
+Support:
+
+- One-to-one messaging
+- Group conversations
+- Text messages
+- Image attachments
+- Document attachments
+- Voice notes
+- Message replies
+- Message forwarding
+- Message reactions
+- Message editing
+- Message deletion
+- Message search
+- Conversation search
+- Conversation archiving
+- Pinned conversations
+- Muted conversations
+- Unread message counters
+- Online presence
+- Last seen preferences
+- Typing indicators
+- Delivery status
+- Read receipts
+- Date separators
+- Message timestamps
+- Offline message queues
+- Automatic reconnection
+- Resumable attachment uploads
+- Failed message retry
+- Blocked-user enforcement
+
+### Messaging architecture
+
+Use:
+
+- PostgreSQL for durable message records
+- Supabase Broadcast for transient real-time events
+- Supabase Presence for presence information
+- Private Realtime channels
+- Supabase Storage for authorized attachments
+- Firebase Cloud Messaging for background notifications
+- Room Database for local caching
+- WorkManager for appropriate deferred synchronization
+
+Use a unique client-generated message ID to prevent duplicate messages during retries.
+
+Implement cursor-based history retrieval.
+
+Do not subscribe every member to every message or global database change.
+
+Subscribe only to authorized and relevant conversations.
+
+Throttle typing and presence updates to conserve Realtime quotas.
+
+Do not claim end-to-end encryption unless a reviewed cryptographic protocol is correctly implemented.
+
+If E2EE is enabled, use an established, maintained protocol with documented key management and recovery limitations. Never invent a proprietary encryption algorithm.
+
+Private messages must not automatically become readable by administrators.
+
+Implement clearly defined reporting and moderation workflows.
+
+---
+
+## 13. Voice and video calling
+
+Implement native one-to-one audio and video calling using WebRTC.
+
+Architecture:
+
+- Supabase Realtime private channels for signaling.
+- WebRTC for media transport.
+- STUN for connectivity discovery.
+- Coturn for TURN relay when direct connectivity fails.
+- Firebase Cloud Messaging for incoming-call alerts.
+- Android Telecom or Core-Telecom integration where supported.
+- Foreground services where required by Android.
+
+Implement:
+
+- Incoming call screen
+- Outgoing call screen
+- Accept call
+- Reject call
+- End call
+- Missed call notification
+- Call history
+- Call duration
+- Microphone mute
+- Speaker selection
+- Bluetooth headset support
+- Camera switching
+- Camera enable/disable
+- Audio-to-video upgrade where supported
+- Connection quality indicators
+- Reconnection handling
+- Permission management
+- Background call handling
+- Network switching recovery
+
+Use encrypted WebRTC media transport.
+
+Validate signaling authorization and call participants server-side.
+
+Implement short-lived TURN credentials.
+
+Never embed permanent TURN credentials in the APK.
+
+Avoid sending audio or video streams through Supabase Realtime.
+
+Do not store call recordings automatically.
+
+Group video calling must be treated as an optional future module requiring appropriate SFU infrastructure.
+
+Do not pretend that group calling infrastructure is already available.
+
+Document real-world network limitations, Android background execution restrictions and TURN bandwidth requirements.
+
+---
+
+## 14. Digital library and kitab reader
+
+Create a premium digital reading experience suitable for Malaysian heritage and Islamic scholarly publications.
+
+Features:
+
+- Library home
+- Book catalog
+- Book detail page
+- Table of contents
+- Chapter navigation
+- Page navigation
+- Reading progress
+- Continue reading
+- Bookmarks
+- Personal notes
+- Font size controls
+- Reading themes
+- Full-screen reading
+- Search
+- Offline reading where authorized
+- Synchronized reading progress
+- Original page image viewing
+- PDF viewing where necessary
+
+Preserve all authoritative kitab content exactly as supplied.
+
+Do not invent, summarize, modernize, correct or reinterpret historical or religious material without authorization.
+
+### Arabic and Jawi rendering
+
+Implement:
+
+- Proper Arabic shaping
+- Unicode compatibility
+- Correct bidirectional rendering
+- Accurate diacritic positioning
+- Suitable Arabic typography
+- Proper paragraph direction
+- Consistent multilingual layouts
+
+Do not distort Arabic words through excessive justification, letter spacing or unsupported font substitutions.
+
+### Intelligent library search
+
+Use:
+
+- PostgreSQL full-text search
+- pg_trgm where appropriate
+- Supabase pgvector
+- Hybrid keyword and semantic search
+- Chapter metadata
+- Passage-level indexing
+
+Use approved, legally available embedding models.
+
+Keep generated embeddings separate from authoritative text.
+
+Implement semantic search only when a suitable free embedding pipeline is available.
+
+Provide normal keyword search as a reliable fallback.
+
+---
+
+## 15. Audiobook platform
+
+Build a professional audiobook experience using Android Media3.
+
+Features:
+
+- Audiobook catalog
+- Chapter playlists
+- Continue listening
+- Playback speed
+- Play/pause
+- Seek controls
+- Forward and rewind controls
+- Chapter navigation
+- Sleep timer
+- Background playback
+- Lock-screen controls
+- Bluetooth controls
+- Media notification
+- Playback position synchronization
+- Offline downloads where authorized
+- Download management
+- Storage usage monitoring
+
+Use Supabase Storage for authorized audio files where capacity permits.
+
+Use private buckets and short-lived signed URLs for restricted publications.
+
+Support HTTP range requests where the storage provider permits.
+
+Optimize audio file sizes without materially degrading speech clarity.
+
+Design an interchangeable media storage interface so audiobook hosting can be migrated independently if free storage or bandwidth becomes insufficient.
+
+Do not use pgvector as an audio file storage mechanism.
+
+---
+
+## 16. Events and organizational activities
+
+Build a comprehensive event management module.
+
+Support:
+
+- Upcoming events
+- Past events
+- Event categories
+- Event details
+- Training sessions
+- Seminars
+- Ceremonies
+- Organizational meetings
+- Branch activities
+- Event registration
+- RSVP
+- Participant capacity
+- Waiting lists
+- Registration confirmation
+- Event reminders
+- QR attendance verification
+- Calendar integration
+- Venue navigation
+- Event cancellation
+- Rescheduling
+- Attendance history
+
+Allow authorized administrators to publish, edit, cancel and reschedule events.
+
+Implement transactional registration to prevent capacity oversubscription.
+
+Use Supabase Cron, Queues and Firebase Cloud Messaging for reminders and important event updates.
+
+---
+
+## 17. Merchandise shop
+
+Build a professional organizational merchandise storefront.
+
+Support:
+
+- Product categories
+- Product search
+- Product filters
+- Product images
+- Product variants
+- Clothing sizes
+- Stock availability
+- Product descriptions
+- Shopping cart
+- Order summary
+- Checkout
+- Order confirmation
+- Order history
+- Order status tracking
+- Shipping information
+- Payment instructions
+- Refund or cancellation request
+
+Administrators must be able to manage:
+
+- Product information
+- Inventory
+- Pricing
+- Product availability
+- Orders
+- Fulfillment status
+- Shipping details
+
+Use transactional inventory operations.
+
+Never calculate authoritative prices or approve payments solely on the Android client.
+
+Do not integrate a paid payment gateway automatically.
+
+Provide a configurable payment adapter and, where officially authorized, a manual bank transfer or QR payment workflow.
+
+Payment verification must be performed by an authorized backend process.
+
+---
+
+## 18. Supabase free-tier feature integration
+
+Implement applicable Supabase capabilities systematically.
+
+### Supabase Auth
+
+Identity, email OTP, session management and authentication workflows.
+
+### Supabase Row Level Security
+
+Enforce ownership, membership status, organizational roles and access boundaries.
+
+### Supabase Storage
+
+Private and public file storage with:
+
+- Signed download URLs
+- Authorized upload URLs
+- MIME restrictions
+- File size restrictions
+- Access policies
+- Resumable uploads
+- Storage cleanup
+
+### Supabase Realtime
+
+Use:
+
+- Broadcast
+- Presence
+- Private channels
+- Selective Postgres Changes subscriptions
+- Realtime authorization
+
+### Supabase Edge Functions
+
+Use for privileged operations such as:
+
+- Membership submission
+- Membership verification
+- Administrative integration
+- FCM notification dispatch
+- Secure file access
+- Order confirmation
+- Webhook validation
+- TURN credential generation
+- Sensitive workflow orchestration
+
+Use server-side authorization for every privileged operation.
+
+### Supabase Vault
+
+Store server-side secrets, integration credentials and signing keys.
+
+### Supabase Cron
+
+Implement legitimate scheduled tasks:
+
+- Membership expiration checks
+- Event reminders
+- Temporary file cleanup
+- Notification retries
+- Expired session record cleanup
+- Operational summaries
+- Queue maintenance
+
+Do not create artificial activity solely to circumvent free-project inactivity policies.
+
+### Supabase Queues
+
+Implement durable processing for:
+
+- Notification dispatch
+- Administrative synchronization
+- Membership workflow events
+- Document processing
+- Retry operations
+- Failed job recovery
+
+Implement bounded retries, backoff and failed-job isolation.
+
+### Supabase Vector
+
+Use for semantic library search and content discovery where supported by the available free embedding infrastructure.
+
+### Supabase Database Webhooks
+
+Use for selected external synchronization and integration events.
+
+Avoid triggering excessive webhook traffic.
+
+### Supabase REST API and RPC
+
+Use properly scoped APIs and transactional database functions.
+
+Enable GraphQL only if there is a justified use case.
+
+Do not introduce redundant API layers unnecessarily.
+
+### Supabase Advisors
+
+Use Security Advisor and Performance Advisor to identify and address deployment issues.
+
+Document unresolved findings.
+
+---
+
+## 19. Firebase Spark feature integration
+
+Use Firebase primarily for mobile infrastructure.
+
+Do not duplicate the main Supabase database.
+
+### Firebase Cloud Messaging
+
+Implement:
+
+- Push notifications
+- Private message alerts
+- Incoming call alerts
+- Membership status alerts
+- Event reminders
+- Official announcements
+- Order updates
+- Device token registration
+- Device token rotation
+- Token revocation on logout
+- Notification preferences
+- Notification grouping
+- Deep-link navigation
+- Android notification channels
+
+Use authorized server-side FCM HTTP v1 requests.
+
+Store FCM service credentials securely on the server.
+
+Never embed service account credentials in the APK.
+
+Use topic messaging only for content suitable for broad distribution.
+
+For confidential branch or membership notifications, resolve authorized recipients server-side.
+
+Avoid exposing confidential message previews on lock screens by default.
+
+### Firebase App Check
+
+Implement Android application attestation using Google Play Integrity where compatible with the deployment channel.
+
+Use App Check to protect custom backend APIs.
+
+Validate App Check tokens server-side.
+
+Start with monitoring during development, then enable enforcement after verifying legitimate client compatibility.
+
+Keep debug attestation credentials strictly outside production.
+
+For manually distributed APKs, verify attestation compatibility and document any limitations.
+
+Do not misrepresent App Check as automatically protecting every Supabase endpoint.
+
+Direct Supabase APIs must remain independently secured through RLS, JWT validation and other applicable controls.
+
+### Firebase Crashlytics
+
+Implement:
+
+- Fatal crash reporting
+- Non-fatal error reporting
+- ANR monitoring
+- Application version tracking
+- Diagnostic events
+- Crash-free session monitoring
+- Release regression monitoring
+
+Redact sensitive information.
+
+Never include private messages, credentials, OTPs, identity documents or complete member records in crash reports.
+
+### Firebase Performance Monitoring
+
+Monitor:
+
+- Application startup
+- Screen rendering
+- API latency
+- Registration workflows
+- Membership card loading
+- Messaging latency
+- Audiobook startup
+- Content loading
+- Network request failures
+
+Use custom traces only where they provide meaningful diagnostic value.
+
+### Firebase Remote Config
+
+Implement:
+
+- Feature flags
+- Maintenance notices
+- Minimum supported app version
+- Optional update notices
+- Emergency feature disablement
+- Gradual feature rollout
+- Configurable interface sections
+- Announcement placement
+- Media quality settings
+
+Provide safe local defaults.
+
+Cache configurations and prevent unnecessary fetch loops.
+
+Do not use Remote Config to bypass server authorization or permanently override backend security policies.
+
+### Firebase Analytics
+
+Use privacy-conscious analytics to measure:
+
+- Application adoption
+- Registration completion
+- Membership workflow completion
+- Library engagement
+- Audiobook engagement
+- Event participation
+- Feature adoption
+- Application retention
+
+Use anonymous or pseudonymous identifiers where appropriate.
+
+Never send confidential personal information or communication content to Analytics.
+
+Provide appropriate consent and privacy controls.
+
+### Firebase In-App Messaging
+
+Use for:
+
+- Important organizational announcements
+- Event invitations
+- Feature introductions
+- Maintenance notices
+- Membership reminders
+
+Match the established PSSGMM design system.
+
+Avoid excessive or disruptive promotional popups.
+
+### Firebase A/B Testing
+
+Prepare controlled experiments for:
+
+- Registration usability
+- Dashboard content placement
+- Library navigation
+- Notification presentation
+- Feature discovery
+
+Do not experiment with mandatory security controls.
+
+### Firebase App Distribution
+
+Prepare:
+
+- Internal testing builds
+- Tester groups
+- Release notes
+- Version tracking
+- Controlled beta distribution
+- Automated distribution workflows
+
+### Firebase Test Lab
+
+Prepare supported automated device tests covering:
+
+- Registration
+- Authentication
+- Dashboard
+- Navigation
+- Membership workflows
+- Messaging
+- Audio playback
+- Permissions
+- Offline behavior
+- Different screen sizes
+
+Respect available free testing quotas.
+
+### Firebase Hosting
+
+Use only where useful for static resources such as:
+
+- Privacy policy
+- Terms and conditions
+- Help documentation
+- Public landing pages
+
+Do not attempt to host a Laravel PHP backend directly on Firebase Hosting.
+
+### Firebase AI Logic
+
+Treat AI functionality as optional.
+
+Enable only after confirming:
+
+- Suitable free model availability
+- Applicable privacy and data handling requirements
+- Authorized content usage
+- Explicit feature approval
+- Reliable quota controls
+
+Core application functionality must not depend on an external AI model.
+
+---
+
+## 20. Google ML Kit integration
+
+Use suitable free on-device capabilities where they improve user experience.
+
+Implement:
+
+- QR code scanning for membership verification
+- Barcode scanning where relevant
+- Document scanning for supporting documents
+- Image cropping and document capture assistance
+- Language identification where useful
+
+Prepare an optional future silat training module using on-device pose detection.
+
+Potential future capabilities:
+
+- Body landmark detection
+- Posture visualization
+- Movement comparison
+- Training sequence assistance
+
+Do not claim to provide certified martial arts instruction or accurate skill assessment solely from pose detection.
+
+Avoid unnecessary biometric identification features.
+
+---
+
+## 21. Cloudflare Free protection
+
+Protect organization-controlled web and API endpoints through Cloudflare Free where technically compatible.
+
+Implement available and applicable features:
+
+- Proxied DNS
+- TLS encryption
+- DDoS protection
+- Supported managed security rules
+- Custom WAF rules within plan limits
+- Available bot protection
+- Available rate limiting
+- Secure origin connectivity
+- Cloudflare Tunnel where appropriate
+- Security headers
+- Origin access restrictions
+
+Use Cloudflare Turnstile where appropriate for compatible web authentication and registration flows.
+
+Protect origin infrastructure independently.
+
+Do not assume Cloudflare automatically protects direct Supabase-hosted endpoints.
+
+Document:
+
+- Public endpoint exposure
+- Direct Supabase endpoint access
+- Origin bypass risks
+- WebSocket compatibility
+- Upload limits
+- Request timeout limitations
+- Cloudflare free-plan restrictions
+
+Never weaken Supabase authorization policies merely because Cloudflare is deployed.
+
+Do not cache private API responses or authenticated member information.
+
+---
+
+## 22. Application security architecture
+
+Follow current applicable OWASP MASVS, MASTG and API Security principles.
+
+Implement defense in depth.
+
+### Client-side security
+
+- Android Keystore-backed credential protection
+- Secure session storage
+- HTTPS-only network configuration
+- No cleartext network traffic
+- Release build obfuscation using R8
+- Production debug features disabled
+- Sensitive information excluded from logs
+- Secure file handling
+- Intent and deep-link validation
+- Minimum necessary Android permissions
+- Secure notification content
+- Sensitive screen protection where justified
+- Root and compromised-device risk signals
+- App Check integration
+- Secure application update mechanisms
+
+Root detection and obfuscation are supplementary protections, not reliable authorization boundaries.
+
+### Backend security
+
+- Deny-by-default RLS
+- JWT verification
+- Object-level authorization
+- Function-level authorization
+- Input schema validation
+- Rate limiting
+- Request size limits
+- File upload restrictions
+- Content-type verification
+- Replay protection
+- Idempotent operations
+- Secret rotation
+- Least-privilege service identities
+- Administrative role separation
+- Secure error handling
+- Structured audit trails
+
+### Credential management
+
+Never expose:
+
+- Supabase service-role keys
+- Supabase database passwords
+- FCM service account private keys
+- HMAC signing credentials
+- TURN master secrets
+- Administrator session tokens
+- Private API credentials
+- Production signing keys
+
+Public client configuration must be clearly distinguished from privileged server-side credentials.
+
+### Privacy
+
+Implement privacy-conscious defaults and workflows consistent with applicable Malaysian personal data protection requirements.
+
+Support:
+
+- Data minimization
+- Consent management
+- Account deletion requests
+- Data export requests
+- Configurable retention
+- Restricted document access
+- Auditability
+- Notification privacy controls
+
+Do not describe the application as unhackable, fully compliant or independently security-certified unless supported by actual verification.
+
+---
+
+## 23. Administrative integration API
+
+Create versioned administrative integration contracts for the separate administrator application.
+
+Suggested endpoints:
+
+```text
+/api/v1/integration/members
+/api/v1/integration/membership-applications
+/api/v1/integration/membership-applications/{id}/approve
+/api/v1/integration/membership-applications/{id}/reject
+/api/v1/integration/membership-applications/{id}/request-correction
+/api/v1/integration/members/{id}/status
+/api/v1/integration/members/{id}/card
+/api/v1/integration/announcements
+/api/v1/integration/community/moderation
+/api/v1/integration/events
+/api/v1/integration/event-attendance
+/api/v1/integration/products
+/api/v1/integration/inventory
+/api/v1/integration/orders
+/api/v1/integration/library/books
+/api/v1/integration/library/chapters
+/api/v1/integration/audiobooks
+/api/v1/integration/notifications
+/api/v1/integration/app-config
+/api/v1/integration/usage
+/api/v1/integration/health
+```
+
+These are logical API contracts. Map them to suitable Edge Functions or the existing backend gateway.
+
+Implement:
+
+- OpenAPI documentation
+- Versioned request schemas
+- Typed response schemas
+- Pagination
+- Filtering
+- Appropriate HTTP status codes
+- Consistent error responses
+- Authorization scopes
+- Request signatures
+- Idempotency
+- Trace identifiers
+- Audit logging
+- Integration testing
+
+Never provide a generic privileged endpoint that allows unrestricted SQL queries or arbitrary database modification.
+
+Administrators must be able to manage authorized content and workflows without installing or recompiling the Android application.
+
+Content updates and configuration changes must not be confused with executable APK updates, which require an authorized release mechanism.
+
+---
+
+## 24. Database architecture
+
+Design a normalized PostgreSQL schema using UUIDs where appropriate.
+
+Recommended domain tables:
+
+```text
+profiles
+membership_applications
+membership_application_documents
+memberships
+membership_status_history
+membership_cards
+membership_verifications
+membership_categories
+states
+districts
+branches
+member_roles
+member_permissions
+
+community_groups
+community_group_members
+community_posts
+community_post_media
+community_comments
+community_reactions
+community_reports
+member_blocks
+
+conversations
+conversation_members
+messages
+message_attachments
+message_receipts
+message_reactions
+call_sessions
+call_history
+
+books
+book_chapters
+book_pages
+book_embeddings
+reading_progress
+bookmarks
+reader_notes
+audiobooks
+audiobook_tracks
+listening_progress
+
+events
+event_registrations
+event_waitlists
+event_attendance
+
+products
+product_variants
+product_images
+inventory
+shopping_carts
+shopping_cart_items
+orders
+order_items
+payment_records
+shipping_records
+
+notifications
+notification_preferences
+device_tokens
+notification_outbox
+integration_events
+idempotency_records
+security_audit_events
+application_settings
+content_publication_history
+```
+
+Adapt table names to existing schema conventions when integrating an existing project.
+
+Implement:
+
+- Foreign keys
+- Unique constraints
+- Check constraints
+- Appropriate indexes
+- Transactional integrity
+- Timestamp management
+- Validated state transitions
+- RLS policies
+- Data ownership
+- Migration scripts
+- Schema documentation
+- Efficient query patterns
+
+Do not enable broad anonymous access to membership information.
+
+Keep sensitive documents and records isolated through appropriate authorization boundaries.
+
+Avoid unnecessary database duplication.
+
+---
+
+## 25. Automated operational workflows
+
+### Membership workflow
+
+```text
+Application submitted
+→ Server validation
+→ Pending review
+→ Admin notification
+→ Approval / rejection / correction request
+→ Signed administrative response
+→ Transactional status update
+→ Audit event
+→ Notification queue
+→ FCM notification
+→ Member dashboard refresh
+```
+
+### Messaging workflow
+
+```text
+Member sends message
+→ Local optimistic state
+→ Server authorization
+→ Durable message record
+→ Realtime event
+→ Recipient synchronization
+→ Background FCM notification when needed
+→ Delivery acknowledgement
+→ Read receipt
+```
+
+### Event workflow
+
+```text
+Admin publishes event
+→ Validate publication
+→ Save authoritative record
+→ Select authorized recipients
+→ Notification queue
+→ FCM delivery
+→ Member RSVP
+→ Transactional capacity validation
+→ Scheduled reminder
+→ Attendance verification
+```
+
+### Merchandise workflow
+
+```text
+Member submits order
+→ Validate price and inventory
+→ Create transactional order
+→ Provide payment instructions
+→ Authorized payment verification
+→ Update order status
+→ Inventory adjustment
+→ Member notification
+→ Fulfillment
+```
+
+### Digital content workflow
+
+```text
+Admin creates content
+→ Draft
+→ Validation
+→ Publication
+→ Content version update
+→ Cache invalidation
+→ Authorized member delivery
+→ Optional notification
+```
+
+All workflows must support recovery from partial failures, bounded retries and duplicate-event prevention.
+
+---
+
+## 26. Free-tier resource management
+
+Design specifically for limited free-tier resources.
+
+Retrieve and document the current official quotas before deployment.
+
+Monitor:
+
+- Database size
+- Storage usage
+- Cached bandwidth
+- Uncached bandwidth
+- Realtime message count
+- Realtime concurrent connections
+- Edge Function invocations
+- Authentication usage
+- Queue growth
+- Cron execution
+- Remote Config fetches
+- Firebase testing allowances
+- App Check provider quotas
+
+Implement engineering controls including:
+
+- Cursor-based pagination
+- Selective field retrieval
+- Local caching
+- Lazy loading
+- Image compression
+- WebP or other suitable efficient image formats
+- Audio optimization
+- Thumbnail generation
+- Deduplicated files where appropriate
+- Controlled Realtime subscriptions
+- Presence throttling
+- Notification deduplication
+- Bounded retries
+- Exponential backoff
+- Request coalescing
+- Efficient indexes
+- Query optimization
+- Configurable retention
+- Automatic temporary-file cleanup
+
+Implement an operational resource budget with warning thresholds at approximately 60%, 80% and 90% of applicable quotas.
+
+Where official usage metrics are unavailable through a supported API, clearly distinguish estimated internal counters from provider-reported usage.
+
+When nearing a quota, gracefully reduce optional workloads without compromising authentication, authorization or data integrity.
+
+Do not automatically upgrade a service.
+
+---
+
+## 27. Offline-first and network resilience
+
+The application must remain usable during unstable Malaysian mobile network conditions.
+
+Implement:
+
+- Local cached dashboard content
+- Offline membership card display
+- Cached announcements
+- Cached book content where authorized
+- Offline reading
+- Offline audiobook playback where authorized
+- Queued outgoing messages
+- Draft recovery
+- Controlled synchronization
+- Conflict resolution
+- Retry management
+- Connection status indicators
+
+Use:
+
+- Room
+- WorkManager
+- Kotlin Flow
+- Repository synchronization
+- Secure local storage
+- Expiration and revocation policies
+
+Do not retain sensitive documents unnecessarily.
+
+Clear or appropriately invalidate private cached information when a member logs out or loses authorization.
+
+---
+
+## 28. Reliability and failure handling
+
+Every screen must support:
+
+- Loading state
+- Success state
+- Empty state
+- Offline state
+- Unauthorized state
+- Expired session state
+- Server error state
+- Retry state
+- Permission denied state
+
+Avoid endless loading spinners.
+
+Implement useful error messages in professional Bahasa Melayu.
+
+Use correlation identifiers for backend troubleshooting without exposing internal implementation details to ordinary users.
+
+Maintain a documented backup and recovery strategy.
+
+Since free Supabase projects do not provide the same managed backup capabilities as paid plans, prepare independent encrypted database exports and a tested restoration procedure.
+
+Do not include backup credentials in the Android application.
+
+---
+
+## 29. Testing and technical scrutiny
+
+Do not declare a feature complete without verification.
+
+Implement:
+
+- Kotlin unit tests
+- Repository tests
+- ViewModel tests
+- Compose UI tests
+- Authentication tests
+- Database integration tests
+- RLS tests
+- API contract tests
+- Administrative signature tests
+- Replay protection tests
+- Idempotency tests
+- Storage authorization tests
+- File validation tests
+- Notification tests
+- Offline synchronization tests
+- WebRTC connectivity tests
+- Accessibility tests
+- Performance tests
+- Regression tests
+
+Specifically test:
+
+- Cross-member unauthorized access
+- Cross-branch unauthorized access
+- Invalid JWTs
+- Expired JWTs
+- Unauthorized administrative actions
+- Modified request signatures
+- Replayed requests
+- Duplicate membership submissions
+- Duplicate messages
+- Invalid upload types
+- Oversized uploads
+- Unauthorized signed URL generation
+- Membership revocation
+- Malicious deep links
+- Network interruption during workflows
+- Notification token reuse
+- Concurrent merchandise orders
+- Event capacity race conditions
+
+Generate a dependency inventory and Software Bill of Materials where supported.
+
+Run applicable static analysis, dependency vulnerability checks and secret scanning.
+
+Document security findings with severity, remediation status and remaining risks.
+
+Do not invent successful test results.
+
+---
+
+## 30. Performance and accessibility targets
+
+Define measurable engineering targets rather than claiming unverified performance.
+
+Aim for:
+
+- Fast application startup
+- Smooth scrolling on mainstream Android devices
+- Responsive navigation
+- Minimal unnecessary network requests
+- Efficient memory usage
+- Low background battery consumption
+- Reliable operation on unstable connections
+- Optimized APK size
+- Minimal layout shifts
+- Accessible text contrast
+- Screen reader support
+- Large text support
+- Accessible touch targets
+- Tablet compatibility
+
+Measure actual performance through available profiling tools and Firebase Performance Monitoring.
+
+Record device specifications and test conditions when reporting benchmarks.
+
+---
+
+## 31. Development and deployment workflow
+
+Prepare:
+
+- Debug configuration
+- Staging configuration
+- Release configuration
+- Environment configuration templates
+- Secure signing configuration
+- Database migrations
+- Reproducible builds
+- Local Supabase development
+- Firebase Emulator Suite where applicable
+- Automated linting
+- Automated tests
+- CI/CD workflows
+- APK build instructions
+- AAB build instructions
+- Firebase App Distribution workflow
+- Database backup scripts
+- Restoration instructions
+
+Separate development data from production data.
+
+Do not introduce fictional production records.
+
+Clearly label demonstration content.
+
+Do not deploy destructive database migrations, change existing production authentication or modify live administrator projects without authorization.
+
+---
+
+## 32. Required documentation
+
+Generate and maintain:
+
+```text
+README.md
+ARCHITECTURE.md
+SYSTEM_DESIGN.md
+DESIGN_SYSTEM.md
+DATABASE_SCHEMA.md
+API_CONTRACTS.md
+OPENAPI.yaml
+AUTHENTICATION.md
+AUTHORIZATION_MATRIX.md
+RLS_POLICIES.md
+SECURITY_ARCHITECTURE.md
+THREAT_MODEL.md
+PRIVACY_DATA_FLOW.md
+SECRET_MANAGEMENT.md
+SUPABASE_INTEGRATION.md
+FIREBASE_INTEGRATION.md
+CLOUDFLARE_INTEGRATION.md
+WEBRTC_ARCHITECTURE.md
+ADMIN_INTEGRATION.md
+FREE_TIER_BUDGET.md
+DEPENDENCY_INVENTORY.md
+TEST_REPORT.md
+PERFORMANCE_REPORT.md
+BACKUP_AND_RECOVERY.md
+DEPLOYMENT_GUIDE.md
+KNOWN_LIMITATIONS.md
+IMPLEMENTATION_STATUS.md
+```
+
+Documentation must accurately reflect the implementation.
+
+Include architecture diagrams using Mermaid or another appropriate source-based diagram format.
+
+Document security trust boundaries, credential locations, API communication and data ownership.
+
+---
+
+## 33. Implementation sequence
+
+Execute the project in structured phases.
+
+### Phase 1 — Foundation
+
+- Inspect existing files and project requirements.
+- Establish architecture.
+- Verify dependency compatibility.
+- Establish design system.
+- Create navigation.
+- Configure environment boundaries.
+- Produce implementation plan.
+
+### Phase 2 — Professional UI/UX
+
+- Implement all principal screens.
+- Establish consistent component library.
+- Add responsive layouts.
+- Add accessibility support.
+- Implement all UI states.
+- Verify visual consistency using emulator previews.
+
+### Phase 3 — Backend and authentication
+
+- Integrate Supabase Auth.
+- Implement database migrations.
+- Implement RLS.
+- Implement membership workflows.
+- Implement storage authorization.
+- Implement secure session management.
+
+### Phase 4 — Community and content
+
+- Implement community feed.
+- Implement member directory.
+- Implement digital library.
+- Implement audiobooks.
+- Implement events.
+- Implement merchandise.
+
+### Phase 5 — Communication
+
+- Implement persistent messaging.
+- Integrate Supabase Realtime.
+- Integrate FCM.
+- Implement voice notes.
+- Implement WebRTC signaling.
+- Implement voice and video call interfaces.
+- Verify real media connections when infrastructure is available.
+
+### Phase 6 — Firebase infrastructure
+
+- Integrate App Check.
+- Integrate Crashlytics.
+- Integrate Performance Monitoring.
+- Integrate Remote Config.
+- Integrate appropriate Analytics.
+- Integrate App Distribution.
+- Prepare Test Lab workflows.
+
+### Phase 7 — Administrative integration
+
+- Implement signed integration endpoints.
+- Implement authorization scopes.
+- Implement notification workflows.
+- Implement queues and scheduled tasks.
+- Document API contracts.
+- Test cross-project synchronization.
+
+### Phase 8 — Hardening
+
+- Conduct code review.
+- Conduct security review.
+- Test RLS and access boundaries.
+- Check dependencies.
+- Test failure recovery.
+- Optimize performance.
+- Optimize free-tier usage.
+
+### Phase 9 — Release readiness
+
+- Build Android release artifacts where supported.
+- Conduct automated and manual tests.
+- Verify visual quality.
+- Generate technical documentation.
+- Identify unresolved blockers.
+- Prepare release instructions.
+
+Continue through the phases without replacing working functionality with mock implementations.
+
+If an external credential or service is unavailable, implement the integration interface and clearly record the configuration blocker.
+
+---
+
+## 34. Definition of done
+
+The final application must demonstrate:
+
+- Mature corporate and community UI/UX.
+- Authentic PSSGMM organizational identity.
+- Functional native Android navigation.
+- Secure authentication.
+- Reliable membership management.
+- Properly enforced RLS.
+- Functional community workflows.
+- Persistent and authorized messaging.
+- Configurable real-time voice and video communications.
+- Professional digital reading experience.
+- Functional audiobook playback.
+- Event management.
+- Merchandise management.
+- Push notifications.
+- Application integrity protection.
+- Crash reporting.
+- Performance monitoring.
+- Offline capabilities.
+- Secure administrative integration.
+- Automated workflows.
+- Free-tier resource awareness.
+- Documented architecture.
+- Verified testing.
+- Maintainable production-oriented source code.
+
+No dead buttons.
+
+No unexplained broken links.
+
+No fabricated API responses.
+
+No fake membership approvals.
+
+No fake message delivery.
+
+No simulated successful calls presented as real calls.
+
+No hardcoded administrator credentials.
+
+No unauthorized paid service activation.
+
+No false claims about security, compliance, scalability or testing.
+
+---
+
+## 35. Final engineering instruction
+
+Build PSSGMM as a serious digital institution that could be presented to organizational leaders, experienced software engineers, IT professionals and cybersecurity reviewers.
+
+Prioritize:
+
+1. Security and data integrity.
+2. Functional correctness.
+3. Professional visual quality.
+4. Reliable user experience.
+5. Maintainability.
+6. Efficient resource utilization.
+7. Scalability within documented infrastructure limits.
+
+Do not optimize for the fastest possible prototype at the expense of engineering quality.
+
+Do not make arbitrary changes to the organization's identity or authoritative content.
+
+Where a technical limitation exists, provide a legitimate implementation strategy rather than hiding the limitation behind a visual demonstration.
+
+Begin by reviewing the available project environment, establishing the architecture and generating the professional design system. Then implement the application in verified phases.

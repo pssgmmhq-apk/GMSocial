@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "888431380882",
+    "project_id": "pssgmm",
+    "storage_bucket": "pssgmm.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:888431380882:android:96696ff0e3e3a5550b994b",
+        "android_client_info": {
+          "package_name": "my.pssgmm.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDX0pldy9NGaZ5cbauX0go4b381nJ3foWU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

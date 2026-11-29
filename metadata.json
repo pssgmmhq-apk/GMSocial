@@ -1,0 +1,6 @@
+{
+  "name": "PSSGMM",
+  "description": "Platform digital rasmi Persatuan Seni Silat Gayong Ma'arifat Malaysia (PSSGMM) — keahlian, komuniti, pustaka ilmu, buku audio, acara, komunikasi dan kedai rasmi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
